@@ -1,0 +1,20 @@
+﻿SUDOKU POR COLORAÇÃO DE GRAFOS
+
+COMO ABRIR
+1. Extraia o .rar inteiro para uma pasta (não abra de dentro do WinRAR).
+2. Dê dois cliques em index.html. Não precisa instalar nada nem ter internet.
+
+COMO GERAR UM LINK (GitHub Pages)
+1. Crie um repositório público no GitHub.
+2. Envie o index.html e as pastas css e js, mantendo a mesma organização.
+3. Em Settings > Pages, escolha a branch "main" e a pasta "/ (root)" e salve.
+4. Após alguns minutos, o link aparece nessa mesma página.
+
+ONDE ESTÁ CADA PARTE DO CÓDIGO
+js/grafo.js          grafo G = (V, E), listas de adjacência e validação
+js/coloracao.js      algoritmo de coloração (backtracking com DSatur)
+js/gerador.js        geração do tabuleiro com 17 a 81 pistas
+js/desenho-grafo.js  desenho dos vértices e arestas (aba Grafo)
+js/app.js            botões, modo manual, animação e métricas
+css/style.css        aparência e adaptação para celular
+Resumo-Tecnico.docx  base para o relatório

@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sudoku por Coloração de Grafos</title>
+  <meta name="description" content="Sudoku 9×9 resolvido como coloração de um grafo com 81 vértices e 810 arestas.">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><path d='M8 8h16v16H8z' fill='none' stroke='%2316213a' stroke-width='2'/><circle cx='8' cy='8' r='5' fill='%23d7263d'/><circle cx='24' cy='8' r='5' fill='%232f7fd9'/><circle cx='8' cy='24' r='5' fill='%23f2b705'/><circle cx='24' cy='24' r='5' fill='%234f8a26'/></svg>">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="topo">
+    <h1>Sudoku por Coloração de Grafos</h1>
+    <p>Cada célula é um vértice, cada número é uma cor. Vizinhos nunca repetem cor.</p>
+  </header>
+
+  <main class="pagina">
+    <section class="palco" aria-label="Sudoku">
+      <div class="abas" role="tablist" aria-label="Visualização">
+        <button role="tab" id="aba-tabuleiro" aria-controls="vista-tabuleiro" aria-selected="true">Tabuleiro</button>
+        <button role="tab" id="aba-grafo" aria-controls="vista-grafo" aria-selected="false" tabindex="-1">Grafo</button>
+      </div>
+
+      <div id="vista-tabuleiro" role="tabpanel" aria-labelledby="aba-tabuleiro">
+        <div id="tabuleiro" class="tabuleiro" role="group" aria-label="Tabuleiro 9 por 9"></div>
+        <ul class="legenda">
+          <li><span class="amostra pista">5</span>Pista inicial</li>
+          <li><span class="amostra solucao">5</span>Algoritmo</li>
+          <li><span class="amostra manual">5</span>Você</li>
+          <li><span class="amostra conflito">5</span>Conflito</li>
+        </ul>
+        <div id="teclado" class="teclado" role="group" aria-label="Números para o modo manual"></div>
+      </div>
+
+      <div id="vista-grafo" role="tabpanel" aria-labelledby="aba-grafo" hidden>
+        <svg id="grafo" class="grafo" role="img" aria-label="Grafo do Sudoku com 81 vértices e 810 arestas"></svg>
+        <ul class="legenda">
+          <li><span class="traco linha"></span>Linha (324)</li>
+          <li><span class="traco coluna"></span>Coluna (324)</li>
+          <li><span class="traco bloco"></span>Só bloco (162)</li>
+          <li><span class="bolinha"></span>Contorno grosso: pista</li>
+        </ul>
+        <div id="info-vertice" class="info-vertice"></div>
+      </div>
+    </section>
+
+    <aside class="painel" aria-label="Painel de controle">
+      <p id="mensagem" class="mensagem" role="status"></p>
+
+      <div class="grupo">
+        <div class="pistas-topo">
+          <label for="pistas-numero">Pistas iniciais</label>
+          <input id="pistas-numero" type="number" inputmode="numeric" min="17" max="81" step="1" value="30">
+        </div>
+        <input id="pistas-slider" type="range" min="17" max="81" step="1" value="30" aria-label="Quantidade de pistas iniciais">
+        <div class="limites"><span>17 (mínimo)</span><span>81 (completo)</span></div>
+        <button id="btn-gerar" class="botao secundario">Gerar Tabuleiro</button>
+      </div>
+
+      <div class="grupo">
+        <button id="btn-resolver" class="botao primario">Resolver Sudoku</button>
+        <label class="chave">
+          <input id="animar" type="checkbox" role="switch">
+          <span class="trilho" aria-hidden="true"></span>
+          Passo a passo (animar)
+        </label>
+        <div id="controles-animacao" class="animacao" hidden>
+          <label for="velocidade">Velocidade</label>
+          <input id="velocidade" type="range" min="0" max="4" step="1" value="1">
+          <div class="animacao-botoes">
+            <button id="btn-pausar" class="botao leve">Pausar</button>
+            <button id="btn-passo" class="botao leve">Próximo passo</button>
+            <button id="btn-pular" class="botao leve">Ir ao fim</button>
+          </div>
+        </div>
+        <button id="btn-limpar" class="botao leve">Limpar e manter pistas</button>
+      </div>
+
+      <dl class="metricas">
+        <div class="principal"><dt>Tempo do algoritmo</dt><dd id="m-tempo">–</dd></div>
+        <div><dt>Tentativas de cor</dt><dd id="m-tentativas">–</dd></div>
+        <div><dt>Backtracks</dt><dd id="m-backtracks">–</dd></div>
+        <div><dt>Vértices coloridos</dt><dd id="m-coloridos">–</dd></div>
+        <div><dt>Arestas válidas</dt><dd id="m-arestas">–</dd></div>
+      </dl>
+    </aside>
+  </main>
+
+  <!-- A ordem importa: cada arquivo usa funções dos anteriores. -->
+  <script src="js/grafo.js"></script>
+  <script src="js/coloracao.js"></script>
+  <script src="js/gerador.js"></script>
+  <script src="js/desenho-grafo.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
